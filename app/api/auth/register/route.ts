@@ -24,6 +24,10 @@ export async function POST(req: Request) {
     }
 
     // Create user profile
+    if (!data.user) {
+      return NextResponse.json({ error: 'User creation failed' }, { status: 400 });
+    }
+
     const { error: profileError } = await supabase
       .from('user_profiles')
       .insert([{ id: data.user.id, email }]);
