@@ -11,7 +11,7 @@ const AuthForm = () => {
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
         setError('');
@@ -33,7 +33,7 @@ const AuthForm = () => {
             localStorage.setItem('authToken', data.session.access_token);
             router.push('/dashboard');
         } catch (err) {
-            setError(err.message);
+            setError(err instanceof Error ? err.message : 'Something went wrong');
         } finally {
             setIsLoading(false);
         }

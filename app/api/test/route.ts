@@ -27,8 +27,9 @@ export async function GET(req: Request) {
       data: data,
     });
   } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unknown error';
     return NextResponse.json(
-      { status: 'error', message: err.message },
+      { status: 'error', message },
       { status: 500 }
     );
   }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-const LogForm = ({ onProblemAdded }) => {
+const LogForm = ({ onProblemAdded }: { onProblemAdded?: () => void }) => {
     const [problemId, setProblemId] = useState('');
     const [description, setDescription] = useState('');
     const [difficulty, setDifficulty] = useState('Medium');
@@ -17,7 +17,7 @@ const LogForm = ({ onProblemAdded }) => {
         if (storedToken) setToken(storedToken);
     }, []);
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!problemId || !description) {
             setError('Please fill in all fields.');
@@ -57,7 +57,7 @@ const LogForm = ({ onProblemAdded }) => {
 
             if (onProblemAdded) setTimeout(onProblemAdded, 1000);
         } catch (err) {
-            setError(err.message);
+            setError(err instanceof Error ? err.message : 'Something went wrong');
         } finally {
             setIsLoading(false);
         }

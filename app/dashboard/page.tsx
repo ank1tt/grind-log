@@ -7,12 +7,12 @@ import { WalkingLoader } from '@/components/ui/walking-loader';
 import { EditModal } from '@/components/EditModal';
 
 const Dashboard = () => {
-    const [problems, setProblems] = useState([]);
+    const [problems, setProblems] = useState<any[]>([]);
     const [search, setSearch] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
     const [token, setToken] = useState('');
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState<any>(null);
     const [activeTab, setActiveTab] = useState('view');
     const [editingProblem, setEditingProblem] = useState(null);
     const router = useRouter();
@@ -34,7 +34,7 @@ const Dashboard = () => {
         loadProblems(storedToken);
     }, [router]);
 
-    const loadProblems = async (authToken) => {
+    const loadProblems = async (authToken: string) => {
         setIsLoading(true);
         try {
             const response = await fetch('/api/problems', {
@@ -51,7 +51,7 @@ const Dashboard = () => {
             setProblems(data);
             setError('');
         } catch (err) {
-            setError(err.message);
+            setError(err instanceof Error ? err.message : 'Failed to load problems');
             setProblems([]);
         } finally {
             setIsLoading(false);
@@ -246,7 +246,7 @@ const Dashboard = () => {
                                                     Problem Topics:
                                                 </p>
                                                 <div className="flex flex-wrap gap-2">
-                                                    {problem.topics.map((topic, idx) => (
+                                                    {problem.topics.map((topic: string, idx: number) => (
                                                         <span
                                                             key={idx}
                                                             className="rounded-full bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs text-slate-700 dark:text-slate-300"
@@ -264,7 +264,7 @@ const Dashboard = () => {
                                                     Your Tags:
                                                 </p>
                                                 <div className="flex flex-wrap gap-2">
-                                                    {problem.user_problems[0].user_tags?.map((tag, idx) => (
+                                                    {problem.user_problems[0].user_tags?.map((tag: string, idx: number) => (
                                                         <span
                                                             key={idx}
                                                             className="rounded-full bg-emerald-100 dark:bg-emerald-900/50 px-2 py-1 text-xs text-emerald-700 dark:text-emerald-300"

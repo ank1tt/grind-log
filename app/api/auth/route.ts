@@ -6,7 +6,7 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
-async function registerUser(data) {
+async function registerUser(data: { email: string; password: string; [key: string]: unknown }) {
   const { email, password, ...metadata } = data;
 
   const { data: result, error } = await supabase.auth.signUp({
@@ -27,7 +27,7 @@ async function registerUser(data) {
   };
 }
 
-async function loginUser(data) {
+async function loginUser(data: { email: string; password: string }) {
   const { email, password } = data;
 
   const { data: result, error } = await supabase.auth.signInWithPassword({
